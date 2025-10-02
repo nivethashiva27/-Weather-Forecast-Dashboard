@@ -1,0 +1,406 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather Forecast Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e0f7fa;
+      margin: 0;
+      padding: 40px;
+    }
+    .container {
+      max-width: 420px;
+      background: #fff;
+      margin: 50px auto;
+      padding: 24px 32px 40px 32px;
+      border-radius: 10px;
+      box-shadow: 0 1px 8px #b2bec3;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 1.5em;
+      color: #00796b;
+    }
+    input[type="text"] {
+      padding: 8px;
+      width: 70%;
+      font-size: 1em;
+      border: 1px solid #b2bec3;
+      border-radius: 4px;
+    }
+    button {
+      padding: 8px 18px;
+      background: #00796b;
+      color: #fff;
+      font-size: 1em;
+      border: none;
+      border-radius: 4px;
+      margin-left: 6px;
+      cursor: pointer;
+    }
+    .error {
+      color: #d32f2f;
+      margin-top: 12px;
+      margin-bottom: 10px;
+    }
+    .weather {
+      margin-top: 18px;
+      background: #e0f2f1;
+      padding: 16px;
+      border-radius: 7px;
+      font-size: 1.09em;
+    }
+  </style>
+
+ 
+
+ sponse Headers
+{
+  "Transfer-Encoding": "chunked",
+  "Connection": "keep-alive",
+  "Age": "0",
+  "x-varnish": "212628879",
+  "Cache-Control": "no-cache",
+  "Content-Type": "application/json",
+  "Date": "Thu, 02 Oct 2025 08:34:42 GMT",
+  "Via": "1.1 varnish (Varnish/7.1)"
+} 
+</head>
+<body>
+  <div class="container">
+    <h1>Weather Forecast Dashboard</h1>
+    <input type="text" id="cityInput" placeholder="Enter city name" />
+    <button onclick="searchWeather()">Search</button>
+    <div class="error" id="errorMsg"></div>
+    <div class="weather" id="weatherInfo"></div>
+  </div>
+
+  <script>
+    const API_KEY = '10e050f3339a47b2b5581139250210'; // Replace with your actual OpenWeatherMap API key
+
+    function saveCity(city) {
+      localStorage.setItem('lastCity', city);
+    }
+
+    function getSavedCity() {
+      return localStorage.getItem('lastCity');
+    }
+
+    function fetchWeather(city) {
+      const url = `https://api.weatherapi.com/v1/current.json?key=10e050f3339a47b2b5581139250210&q=London&aqi=no`;
+      return fetch(url)
+        .then(response => {
+          if (!response.ok) {
+            return response.json().then(err => {
+              throw new Error(err.message || 'City not found');
+            });
+          }
+          return response.json();
+        });
+    }
+
+    function renderWeather(data) {
+      const infoDiv = document.getElementById('weatherInfo');
+      infoDiv.innerHTML = `
+        <b>${data.name}</b> - ${data.weather[0].main} <br>
+        🌡️ Temperature: ${data.main.temp}°C <br>
+        💧 Humidity: ${data.main.humidity}% <br>
+        🌬️ Wind: ${data.wind.speed} m/s
+      `;
+    }
+
+    function showError(message) {
+      document.getElementById('errorMsg').textContent = message;
+    }
+
+    async function searchWeather() {
+      const city = document.getElementById('cityInput').value.trim();
+      if (!city) {
+        showError('Please enter a city name!');
+        document.getElementById('weatherInfo').innerHTML = '';
+        return;
+      }
+
+      showError('');
+      saveCity(city);
+
+      try {
+        const data = await fetchWeather(city);
+        renderWeather(data);
+      } catch (err) {
+        showError(`Error: ${err.message}`);
+        document.getElementById('weatherInfo').innerHTML = '';
+      }
+    }
+
+    {
+    "error": {
+        "code": 2006,
+        "message": "API key is invalid."
+    }
+}
+
+    window.onload = async function() {
+      const lastCity = getSavedCity();
+      if (lastCity) {
+        document.getElementById('cityInput').value = lastCity;
+        try {
+          const data = await fetchWeather(lastCity);
+          renderWeather(data);
+        } catch {
+          document.getElementById('weatherInfo').innerHTML = '';
+        }
+      }
+    };
+  </script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather Forecast Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e0f7fa;
+      margin: 0;
+      padding: 40px;
+    }
+    .container {
+      max-width: 420px;
+      background: #fff;
+      margin: 50px auto;
+      padding: 24px 32px 40px 32px;
+      border-radius: 10px;
+      box-shadow: 0 1px 8px #b2bec3;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 1.5em;
+      color: #00796b;
+    }
+    input[type="text"] {
+      padding: 8px;
+      width: 70%;
+      font-size: 1em;
+      border: 1px solid #b2bec3;
+      border-radius: 4px;
+    }
+    button {
+      padding: 8px 18px;
+      background: #00796b;
+      color: #fff;
+      font-size: 1em;
+      border: none;
+      border-radius: 4px;
+      margin-left: 6px;
+      cursor: pointer;
+    }
+    .error {
+      color: #d32f2f;
+      margin-top: 12px;
+      margin-bottom: 10px;
+    }
+    .weather {
+      margin-top: 18px;
+      background: #e0f2f1;
+      padding: 16px;
+      border-radius: 7px;
+      font-size: 1.09em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Weather Forecast Dashboard</h1>
+    <input type="text" id="cityInput" placeholder="Enter city name" />
+    <button onclick="searchWeather()">Search</button>
+    <div class="error" id="errorMsg"></div>
+    <div class="weather" id="weatherInfo"></div>
+  </div>
+<!-- 
+  <script>
+    const API_KEY = '10e050f3339a47b2b5581139250210'; // Replace with your actual OpenWeatherMap API key
+
+    function saveCity(city) {
+      localStorage.setItem('lastCity', city);
+    }
+
+    function getSavedCity() {
+      return localStorage.getItem('lastCity');
+    }
+
+    function fetchWeather(city) {
+
+       const url = `https://api.weatherapi.com/v1/current.json?key=10e050f3339a47b2b5581139250210&q=London&aqi=no`;
+      return fetch(url)
+        .then(response => {
+          if (!response.ok) {
+            return response.json().then(err => {
+              throw new Error(err.message || 'City not found');
+            });
+          }
+          return response.json();
+        });
+    }
+
+    function renderWeather(data) {
+      const infoDiv = document.getElementById('weatherInfo');
+      infoDiv.innerHTML = `
+        <b>${data.name}</b> - ${data.weather[0].main} <br>
+        🌡️ Temperature: ${data.main.temp}°C <br>
+        💧 Humidity: ${data.main.humidity}% <br>
+        🌬️ Wind: ${data.wind.speed} m/s
+      `;
+    }
+
+    function showError(message) {
+      document.getElementById('errorMsg').textContent = message;
+    }
+
+    async function searchWeather() {
+      const city = document.getElementById('cityInput').value.trim();
+      if (!city) {
+        showError('Please enter a city name!');
+        document.getElementById('weatherInfo').innerHTML = '';
+        return;
+      }
+
+      showError('');
+      saveCity(city);
+
+      try {
+        const data = await fetchWeather(city);
+        renderWeather(data);
+      } catch (err) {
+        showError(`Error: ${err.message}`);
+        document.getElementById('weatherInfo').innerHTML = '';
+      }
+    }
+
+    window.onload = async function() {
+      const lastCity = getSavedCity();
+      if (lastCity) {
+        document.getElementById('cityInput').value = lastCity;
+        try {
+          const data = await fetchWeather(lastCity);
+          renderWeather(data);
+        } catch {
+          document.getElementById('weatherInfo').innerHTML = '';
+        }
+      }
+    };
+  </script> -->
+
+
+
+  <script>
+const API_KEY = 'e4241e94ee794bf2b8481947250210'; // WeatherAPI.com key
+
+function saveCity(city) {
+  localStorage.setItem('lastCity', city);
+}
+
+function getSavedCity() {
+  return localStorage.getItem('lastCity');
+}
+
+// async function fetchWeather(city) {
+// //   const url = `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${encodeURIComponent(city)}&aqi=no`;
+
+// //   const response = await fetch(url);
+// //   if (!response.ok) {
+// //     const err = await response.json();
+// //     throw new Error(err.error ? err.error.message : 'City not found');
+// //   }
+// //   return response.json();
+// }
+async function fetchWeather(city) {
+  const API_KEY = 'e4241e94ee794bf2b8481947250210'; // Replace with your API key
+  const url = `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${encodeURIComponent(city)}&aqi=no`;
+
+  const response = await fetch(url);
+  if (!response.ok) {
+    const error = await response.json();
+    throw new Error(error.error.message || 'Failed to fetch weather data');
+  }
+  return response.json();
+}
+
+
+function renderWeather(data) {
+  const infoDiv = document.getElementById('weatherInfo');
+  infoDiv.innerHTML = `
+    <b>${data.location.name}, ${data.location.country}</b> - ${data.current.condition.text} <br>
+    🌡️ Temperature: ${data.current.temp_c}°C <br>
+    💧 Humidity: ${data.current.humidity}% <br>
+    🌬️ Wind: ${data.current.wind_kph} kph
+  `;
+}
+
+function showError(message) {
+  document.getElementById('errorMsg').textContent = message;
+}
+
+async function searchWeather() {
+  const city = document.getElementById('cityInput').value.trim();
+  if (!city) {
+    showError('Please enter a city name!');
+    document.getElementById('weatherInfo').innerHTML = '';
+    return;
+  }
+
+  showError('');
+  saveCity(city);
+
+  try {
+    const data = await fetchWeather(city);
+    renderWeather(data);
+  } catch (err) {
+    showError(`Error: ${err.message}`);
+    document.getElementById('weatherInfo').innerHTML = '';
+  }
+}
+
+window.onload = async function() {
+  const lastCity = getSavedCity();
+  if (lastCity) {
+    document.getElementById('cityInput').value = lastCity;
+    try {
+      const data = await fetchWeather(lastCity);
+      renderWeather(data);
+    } catch {
+      document.getElementById('weatherInfo').innerHTML = '';
+    }
+  }
+};
+</script>
+
+</body>
+</html>
